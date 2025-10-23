@@ -217,17 +217,16 @@ def read_bytes(stream, size):
     :raises: :py:exc:`~pcapng.exceptions.TruncatedFile` if 0 < bytes < size
         were read
     """
-
-    if size == 0:
-        return b""
-
     data = stream.read(size)
+    
     if len(data) == 0:
-        raise StreamEmpty("Zero bytes read from stream")
+        raise StreamEmpty("No data available")
+    
     if len(data) < size:
         raise TruncatedFile(
-            "Trying to read {0} bytes, only got {1}".format(size, len(data))
+            "Expected {0} bytes, got {1}".format(size, len(data))
         )
+    
     return data
 
 
