@@ -460,6 +460,18 @@ class SimplePacket(BasePacketBlock):
         ("packet_data", PacketBytes("captured_len"), b""),
     ]
 
+    readonly_fields = set(("captured_len", "interface_id"))
+
+    @property
+    def interface_id(self):
+        """
+        "The Simple Packet Block does not contain the Interface ID field.
+        Therefore, it MUST be assumed that all the Simple Packet Blocks have
+        been captured on the interface previously specified in the first
+        Interface Description Block."
+        """
+        return 0
+
     def __init__(self, section, **kwargs):
         self.section = section
         if "raw" in kwargs:
@@ -473,18 +485,6 @@ class SimplePacket(BasePacketBlock):
             self._decoded["packet_data"] = rb.load(stream)
         else:
             super(SimplePacket, self).__init__(section, **kwargs)
-
-    readonly_fields = set(("captured_len", "interface_id"))
-
-    @property
-    def interface_id(self):
-        """
-        "The Simple Packet Block does not contain the Interface ID field.
-        Therefore, it MUST be assumed that all the Simple Packet Blocks have
-        been captured on the interface previously specified in the first
-        Interface Description Block."
-        """
-        return 0
 
     @property
     def captured_len(self):
