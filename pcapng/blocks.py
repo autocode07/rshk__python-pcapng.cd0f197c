@@ -460,19 +460,9 @@ class SimplePacket(BasePacketBlock):
         ("packet_data", PacketBytes("captured_len"), b""),
     ]
 
-    def __init__(self, section, **kwargs):
-        self.section = section
-        if "raw" in kwargs:
-            # Since we can't be sure of the packet length without the snap length,
-            # we have to do a bit of work here
-            stream = io.BytesIO(kwargs["raw"])
-            self._decoded = struct_decode(self.schema[:1], stream, kwargs["endianness"])
-            # Now we can get our ``captured_len`` property which is required
-            # to really know how much data we can load
-            rb = RawBytes(self.captured_len)
-            self._decoded["packet_data"] = rb.load(stream)
-        else:
-            super(SimplePacket, self).__init__(section, **kwargs)
+    def __init__(self, section):
+        """TODO: Implement this function"""
+        pass
 
     readonly_fields = set(("captured_len", "interface_id"))
 
