@@ -141,12 +141,14 @@ class Block(object):
 
 class SectionMemberBlock(Block):
     """Block which must be a member of a section"""
-
-    __slots__ = ["section"]
+    __slots__ = ['section']
 
     def __init__(self, section, **kwargs):
-        super(SectionMemberBlock, self).__init__(**kwargs)
+        """TODO: Implement this function"""
         self.section = section
+        if 'endianness' not in kwargs:
+            kwargs['endianness'] = section.endianness
+        super(SectionMemberBlock, self).__init__(**kwargs)
 
 
 def register_block(block):
