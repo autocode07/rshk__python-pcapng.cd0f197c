@@ -751,20 +751,9 @@ class Options(Mapping):
             yield self._get_name_alias(key)
 
     def __setitem__(self, name, value):
-        # This also gets called for ``block.options[name] += value``
-        # as if ``block.options[name] = block.options[name] + value``
-        # which means that, if value is a string, each character gets added
-        # separately. Workaround: wrap the string in [ ], or use ``add()``
         code = self._resolve_name(name)
-        if isinstance(value, Iterable) and not isinstance(
-            value, (str, bytes, bytearray)
-        ):
-            # We're being assigned a list/iterable, use its values for our list
-            self.data[code] = list(value)
-            self._check_multiples(code)
-        else:
-            # We're being assigned a single value, store as a one-item list
-            self.data[code] = [value]
+        self.data[code] = [value]  # Replace existing values with new single value
+        self._check_multiples(code)
 
     def __delitem__(self, name):
         code = self._resolve_name(name)
