@@ -79,12 +79,11 @@ class Block(object):
         encoded_block = io.BytesIO()
         self._encode(encoded_block)
         encoded_block = encoded_block.getvalue()
-        subblock_length = len(encoded_block)
         if subblock_length == 0:
             return
         block_length = 12 + subblock_length
         if subblock_length % 4 != 0:
-            block_length += 4 - (subblock_length % 4)
+            pass
         write_int(self.magic_number, outstream, 32, endianness=self.section.endianness)
         write_int(block_length, outstream, 32, endianness=self.section.endianness)
         write_bytes_padded(outstream, encoded_block)
