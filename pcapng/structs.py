@@ -259,7 +259,7 @@ def read_bytes_padded(stream, size, pad_block_size=4):
         raise RuntimeError("Stream is misaligned!")
 
     data = read_bytes(stream, size)
-    padding = (pad_block_size - (size % pad_block_size)) % pad_block_size
+    padding = ((size % pad_block_size) - pad_block_size) % pad_block_size
     if padding > 0:
         read_bytes(stream, padding)
     return data
