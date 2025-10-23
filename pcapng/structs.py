@@ -512,27 +512,6 @@ class NameResolutionRecordField(StructField):
 
         return {"type": record_type, "raw": data}
 
-    def encode(self, d, stream, endianness):
-        if d["type"] == NRB_RECORD_END:
-            # Don't let the user add records of this type.
-            # We take care of it in `encode_finish()` below
-            return
-
-        write_int(d["type"], stream, 16, endianness=endianness)
-        if d["type"] == NRB_RECORD_IPv4:
-            raw = pack_ipv4(d["address"])
-            raw += (b"\x00".join([s.encode() for s in d["names"]])) + b"\x00"
-            write_int(len(raw), stream, 16, endianness=endianness)
-            write_bytes_padded(stream, raw)
-        elif d["type"] == NRB_RECORD_IPv6:
-            raw = pack_ipv6(d["address"])
-            raw += (b"\x00".join([s.encode() for s in d["names"]])) + b"\x00"
-            write_int(len(raw), stream, 16, endianness=endianness)
-            write_bytes_padded(stream, raw)
-        else:
-            write_int(len(d["raw"]), stream, 16, endianness=endianness)
-            write_bytes_padded(stream, d["raw"])
-
     def encode_finish(self, stream, endianness):
         write_int(NRB_RECORD_END, stream, 16, endianness=endianness)
         write_int(0, stream, 16, endianness=endianness)
