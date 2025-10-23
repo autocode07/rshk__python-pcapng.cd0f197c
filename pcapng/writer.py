@@ -13,29 +13,6 @@ class FileWriter(object):
         "current_section",
     ]
 
-    def __init__(self, stream, shb):
-        """
-        Start writing a new pcap-ng section to the given stream. Writes the
-        :py:class:`SectionHeader` immediately. Also writes any
-        :py:class:`InterfaceDescription` blocks that have been created for
-        the section.
-
-        :param stream:
-            a file-like object to which to write the data.
-
-        :param shb:
-            a :py:class:`pcapng.blocks.SectionHeader` to start the section.
-        """
-        self.stream = stream
-        self.interfaces = set()
-        if not isinstance(shb, blocks.SectionHeader):
-            raise TypeError("not a SectionHeader")
-        self.current_section = shb
-        shb._write(self.stream)
-        for iface in sorted(shb.interfaces.keys()):
-            self.interfaces.add(iface)
-            shb.interfaces[iface]._write(stream)
-
     def write_block(self, blk):
         """
         Write the given block to this stream.
