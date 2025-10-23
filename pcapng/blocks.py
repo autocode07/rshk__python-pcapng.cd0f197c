@@ -393,6 +393,7 @@ class BasePacketBlock(SectionMemberBlock, BlockWithInterfaceMixin):
 
     @property
     def captured_len(self):
+        """Return the length of the captured packet data"""
         return len(self.packet_data)
 
     # Helper function. If the user hasn't explicitly set an original packet
